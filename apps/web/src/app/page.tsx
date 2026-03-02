@@ -1,8 +1,12 @@
-export default function HomePage() {
-  return (
-    <main>
-      <h1>ReviewKit</h1>
-      <p>Turn happy customers into public reviews.</p>
-    </main>
-  )
+import { redirect } from 'next/navigation'
+import { auth } from '@/lib/auth'
+
+export default async function HomePage() {
+  const session = await auth()
+
+  if (session?.user) {
+    redirect('/dashboard')
+  }
+
+  redirect('/login')
 }
