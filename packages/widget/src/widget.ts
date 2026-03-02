@@ -1,7 +1,16 @@
 // ReviewKit Widget — vanilla JS embed
 // Usage: <script src="https://cdn.reviewkit.threestack.io/widget.js" data-api-key="..."></script>
 
-(function() {
+function escapeHtml(str: string): string {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;')
+}
+
+;(function() {
   const script = document.currentScript as HTMLScriptElement | null
   const apiKey = script?.dataset.apiKey
   if (!apiKey) return
@@ -48,10 +57,10 @@
         <p style="color:#666;margin:0 0 20px">Mind leaving us a quick review?</p>
         <div id="reviewkit-platforms" style="display:flex;flex-direction:column;gap:10px">
           ${(data.platforms || []).map((p: any) => `
-            <a href="${p.url}?reviewkit_req=${data.requestId}" target="_blank"
-               onclick="ReviewKit._trackClick('${data.requestId}','${p.id}')"
+            <a href="${escapeHtml(p.url)}?reviewkit_req=${escapeHtml(data.requestId)}" target="_blank" rel="noopener noreferrer"
+               onclick="ReviewKit._trackClick(${JSON.stringify(data.requestId)},${JSON.stringify(p.id)})"
                style="display:block;padding:12px 20px;background:#f5f5f5;border-radius:8px;text-decoration:none;color:#333;font-weight:500;border:1px solid #eee">
-               ${p.name}
+               ${escapeHtml(p.name)}
             </a>`).join('')}
         </div>
         <button onclick="document.getElementById('reviewkit-overlay').remove()"

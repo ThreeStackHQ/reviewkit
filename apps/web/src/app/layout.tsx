@@ -1,33 +1,36 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { Providers } from './providers'
+import '@/lib/env' // validate required env vars at startup
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://reviewkit.threestack.io'),
   title: {
-    default: 'ReviewKit',
+    default: 'ReviewKit — Route Reviews, Capture Feedback',
     template: '%s | ReviewKit',
   },
-  description: 'Smart review routing for your SaaS — turn happy customers into public reviews.',
-  keywords: ['review management', 'NPS', 'customer reviews', 'G2', 'Capterra', 'SaaS'],
+  description:
+    'Route happy users (NPS 9+) to G2, Capterra & ProductHunt automatically. Capture private feedback from unhappy users. $9/mo for indie SaaS.',
   openGraph: {
-    title: 'ReviewKit',
-    description: 'Smart review routing for your SaaS',
+    title: 'ReviewKit — Route Reviews, Capture Feedback',
+    description:
+      'Route happy users to G2, Capterra & ProductHunt automatically. Capture private feedback from unhappy users. $9/mo.',
     url: 'https://reviewkit.threestack.io',
     siteName: 'ReviewKit',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ReviewKit',
-    description: 'Smart review routing for your SaaS',
+    title: 'ReviewKit — Route Reviews, Capture Feedback',
+    description: 'Route happy users to G2, Capterra & ProductHunt automatically. $9/mo.',
   },
-  metadataBase: new URL('https://reviewkit.threestack.io'),
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen bg-background font-sans antialiased">
-        {children}
+    <html lang="en">
+      <body>
+        <Providers>{children}</Providers>
       </body>
     </html>
   )
