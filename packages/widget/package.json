@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "main": "./dist/widget.js",
   "scripts": {
-    "build": "esbuild src/widget.ts --bundle --minify --outfile=dist/widget.js --target=es2015",
+    "build": "esbuild src/widget.ts --bundle --minify --outfile=dist/widget.js --target=es2015 && esbuild src/badge.ts --bundle --minify --outfile=dist/badge.js --target=es2015",
+    "build:widget": "esbuild src/widget.ts --bundle --minify --outfile=dist/widget.js --target=es2015",
+    "build:badge": "esbuild src/badge.ts --bundle --minify --outfile=dist/badge.js --target=es2015",
     "dev": "esbuild src/widget.ts --bundle --watch --outfile=dist/widget.js --target=es2015"
   },
   "devDependencies": {

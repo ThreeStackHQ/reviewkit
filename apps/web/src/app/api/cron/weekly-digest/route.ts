@@ -4,7 +4,9 @@ import { Resend } from 'resend'
 
 export const dynamic = 'force-dynamic'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+function getResend() {
+  return new Resend(process.env.RESEND_API_KEY!)
+}
 
 function weeklyDigestHtml(params: {
   projectName: string
@@ -174,7 +176,7 @@ export async function POST(req: NextRequest) {
       }
 
       // Send email via Resend
-      await resend.emails.send({
+      await getResend().emails.send({
         from: 'ReviewKit Digest <digest@reviewkit.threestack.io>',
         to: owner.email,
         subject: `📊 ${project.name} — Weekly Review Digest`,
